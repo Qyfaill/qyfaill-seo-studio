@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QYFAILL SEO + GEO Agent | Red Agency</title>
+<meta name="description" content="AI agent for SEO and GEO (Generative Engine Optimization) by QYFAILL Red Agency. Client action plan, llms.txt, schema and FAQ generator.">
+<meta property="og:title" content="QYFAILL SEO + GEO Agent">
+<meta property="og:description" content="Google + AI search visibility agent for clients.">
+<meta property="og:image" content="logo.png">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--red:#e10600;--red2:#ff2a1f;--bg:#050505;--card:#0d0d0f;--line:#222228;--txt:#f5f5f5;--mut:#9a9aa3}
+body{background:var(--bg);color:var(--txt);font-family:Inter,sans-serif;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 55% 40% at 50% 0%,rgba(225,6,0,.18),transparent 65%);pointer-events:none}
+.wrap{max-width:900px;margin:auto;padding:44px 20px 70px;position:relative}
+header{text-align:center;margin-bottom:32px}
+header img{width:88px;height:88px;border-radius:22px;object-fit:cover;box-shadow:0 0 50px rgba(225,6,0,.35)}
+h1{font-family:'Space Grotesk';font-size:clamp(28px,6vw,48px);margin:20px 0 8px}h1 span{color:var(--red2)}
+header p{color:var(--mut);line-height:1.6}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:12px;letter-spacing:.16em;font-weight:700;color:#ff6b62;margin:18px 0 9px}
+input,textarea,select{width:100%;background:#121215;border:1px solid var(--line);border-radius:14px;color:var(--txt);padding:14px 16px;font-size:15px;font-family:Inter;outline:none;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--red)}
+.go{width:100%;background:var(--red);color:#fff;border:none;padding:17px;border-radius:99px;font-size:16px;font-weight:700;cursor:pointer;margin-top:26px;font-family:'Space Grotesk';transition:.25s}
+.go:hover{background:var(--red2)}
+#out{display:none}
+.step{border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px;background:#101013}
+.step h3{font-family:'Space Grotesk';font-size:17px;margin-bottom:10px}.step h3 span{color:var(--red2)}
+.step ul{margin-left:18px;color:#d8d8de;line-height:1.85;font-size:14.5px}
+pre{background:#08080a;border:1px solid var(--line);border-radius:14px;padding:16px;white-space:pre-wrap;word-break:break-word;font-size:13px;line-height:1.7;color:#d8d8de;margin-top:12px}
+.copy{background:transparent;color:var(--txt);border:1px solid var(--line);padding:11px 24px;border-radius:99px;font-weight:600;cursor:pointer;margin-top:12px;font-family:Inter}
+.copy:hover{border-color:var(--red)}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+footer{text-align:center;color:var(--mut);font-size:13.5px;margin-top:34px}
+footer b{color:var(--txt);letter-spacing:.14em}footer a{color:#ff6b62;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="logo.png" alt="QYFAILL">
+<h1>SEO + GEO <span>Agent</span></h1>
+<p>Google search (SEO) + AI search — ChatGPT, Perplexity, Google AI (GEO).<br>Client ki detail dalo, agent pura action plan bana dega.</p>
+</header>
+
+<div class="card">
+<div class="grid">
+<div><label>BUSINESS NAME *</label><input id="biz" placeholder="e.g. ABC Dental Clinic"></div>
+<div><label>WEBSITE</label><input id="web" placeholder="https://example.com"></div>
+<div><label>CITY / AREA</label><input id="city" placeholder="e.g. Lahore, Pakistan"></div>
+<div><label>BUSINESS TYPE</label>
+<select id="type"><option>Local Business</option><option>Online Store</option><option>Agency / Services</option><option>Blog / Content</option><option>SaaS / Software</option></select></div>
+</div>
+<label>SERVICES / PRODUCTS (comma separated) *</label>
+<textarea id="svc" rows="2" placeholder="e.g. dental implants, teeth whitening, braces"></textarea>
+<label>TARGET CUSTOMER</label>
+<input id="cust" placeholder="e.g. families looking for affordable dentist">
+<button class="go" onclick="run()">🤖 Run SEO + GEO Agent</button>
+</div>
+
+<div id="out"></div>
+
+<footer><b>QYFAILL</b> — RED AGENCY 🔴⚫ &nbsp;•&nbsp; <a href="https://qyfaill-portfolio.vercel.app" target="_blank">Portfolio</a> &nbsp;•&nbsp; <a href="https://github.com/Qyfaill" target="_blank">GitHub</a></footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id).value.trim();
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function copyEl(id,btn){navigator.clipboard.writeText(document.getElementById(id).textContent);btn.textContent='✅ Copied!';}
+function run(){
+  const biz=$('biz'),web=$('web')||'https://example.com',city=$('city'),type=$('type'),cust=$('cust');
+  const svc=$('svc').split(',').map(s=>s.trim()).filter(Boolean);
+  const out=document.getElementById('out');
+  if(!biz||!svc.length){out.style.display='block';out.innerHTML='<div class="card">Business name aur services lazmi likhein.</div>';return;}
+  const kw=svc.flatMap(s=>[s, `best ${s}${city?' in '+city.split(',')[0]:''}`, `${s} price`, `${s} near me`]);
+  const questions=svc.flatMap(s=>[`What is the best ${s}${city?' in '+city.split(',')[0]:''}?`,`How much does ${s} cost?`,`Who provides ${s} near me?`]);
+  const llms=`# ${biz}\n\n> ${biz} provides ${svc.join(', ')}${city?' in '+city:''}.${cust?' For '+cust+'.':''}\n\n## Services\n${svc.map(s=>`- ${s}: ${web}`).join('\n')}\n\n## Contact\n- Website: ${web}\n`;
+  const schema=JSON.stringify({"@context":"https://schema.org","@type":type==="Local Business"?"LocalBusiness":"Organization",name:biz,url:web,areaServed:city||"Worldwide",makesOffer:svc.map(s=>({"@type":"Offer",itemOffered:{"@type":"Service",name:s}}))},null,2);
+  const faq=questions.map(q=>`Q: ${q}\nA: ${biz}${city?' in '+city:''} provides this service. Visit ${web} for details, pricing and booking.`).join('\n\n');
+  const plan=`SEO + GEO ACTION PLAN — ${biz}\nWebsite: ${web} | City: ${city||'-'} | Type: ${type}\n\nKEYWORDS:\n${kw.map(k=>'- '+k).join('\n')}\n\nAI SEARCH QUESTIONS (GEO):\n${questions.map(q=>'- '+q).join('\n')}\n\nWEEK 1: Audit + Search Console + sitemap\nWEEK 2: Titles, meta, headings, service pages\nWEEK 3: GEO — llms.txt, schema, FAQ, AI-ready content\nWEEK 4: Reviews, backlinks, report\n\n— QYFAILL Red Agency`;
+  out.style.display='block';
+  out.innerHTML=`
+  <div class="step"><h3><span>STEP 1</span> — Target Keywords (SEO)</h3><ul>${kw.map(k=>`<li>${esc(k)}</li>`).join('')}</ul></div>
+  <div class="step"><h3><span>STEP 2</span> — AI Search Questions (GEO)</h3><ul>${questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ul>
+  <p style="color:var(--mut);font-size:13.5px;margin-top:10px;line-height:1.6">Ye sawal log ChatGPT / Perplexity / Google AI se puchte hain. Hamara kaam: jawab mein <b style="color:#fff">${esc(biz)}</b> ka naam aaye.</p></div>
+  <div class="step"><h3><span>STEP 3</span> — 30 Day Action Plan</h3><ul>
+  <li><b>Week 1:</b> Full audit, Google Search Console, sitemap, speed fix</li>
+  <li><b>Week 2:</b> Har service ka alag page, title/meta/headings, internal links</li>
+  <li><b>Week 3:</b> GEO — llms.txt, schema, FAQ section, clear AI-ready content, reviews</li>
+  <li><b>Week 4:</b> Quality backlinks, Google Business Profile, client report</li></ul></div>
+  <div class="step"><h3><span>STEP 4</span> — llms.txt (AI ke liye file)</h3><pre id="llms">${esc(llms)}</pre>
+  <button class="copy" onclick="copyEl('llms',this)">📋 Copy llms.txt</button></div>
+  <div class="step"><h3><span>STEP 5</span> — Schema Code (website mein lagayein)</h3><pre id="schema">&lt;script type="application/ld+json"&gt;\n${esc(schema)}\n&lt;/script&gt;</pre>
+  <button class="copy" onclick="copyEl('schema',this)">📋 Copy Schema</button></div>
+  <div class="step"><h3><span>STEP 6</span> — FAQ (GEO content)</h3><pre id="faq">${esc(faq)}</pre>
+  <button class="copy" onclick="copyEl('faq',this)">📋 Copy FAQ</button></div>
+  <div class="step"><h3><span>CLIENT REPORT</span> — Pura plan ek jagah</h3><pre id="plan">${esc(plan)}</pre>
+  <div class="row"><button class="copy" onclick="copyEl('plan',this)">📋 Copy Full Plan</button></div></div>`;
+  out.scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
